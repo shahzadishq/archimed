@@ -597,7 +597,7 @@ button{font:inherit;color:inherit}
 @media (max-width:760px){.posts{grid-template-columns:minmax(0,1fr)}}
 
 /* Footer */
-.footer{background:var(--cocoa);color:#FFFFFF;font-size:.875rem;padding:clamp(64px,8vw,96px) 0 30px;border-radius:8px 8px 0 0}
+.footer{background:var(--cocoa);color:#FFFFFF;font-size:.875rem;padding:clamp(64px,8vw,96px) 0 30px}
 .footer a{color:#FFFFFF;text-decoration:none;transition:color .25s}
 .footer a:hover{color:#F3692B}
 .f-grid{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr));gap:40px}
