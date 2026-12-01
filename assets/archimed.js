@@ -240,11 +240,14 @@
   }
   if(reduce || !('IntersectionObserver' in window)){revealEls.forEach(function(el){el.classList.add('in');});}
   else{
-    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -10% 0px',threshold:.12});
+    function onReveal(es,obs){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');obs.unobserve(e.target);}});}
+    var io=new IntersectionObserver(onReveal,{rootMargin:'0px 0px -10% 0px',threshold:.12});
+    /* Very tall blocks (e.g. legal text) can never be 12% visible at once – reveal them as soon as they enter */
+    var ioTall=new IntersectionObserver(onReveal,{rootMargin:'0px 0px -10% 0px',threshold:0});
     revealEls.forEach(function(el){
       var sibs=[].filter.call(el.parentElement.children,function(c){return c.hasAttribute('data-reveal');});
       if(!el.style.getPropertyValue('--d')) el.style.setProperty('--d',(Math.min(sibs.indexOf(el),5)*.08)+'s');
-      io.observe(el);
+      (el.offsetHeight>window.innerHeight*2?ioTall:io).observe(el);
     });
     var co=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){countUp(e.target);co.unobserve(e.target);}});},{threshold:.6});
     counters.forEach(function(c){co.observe(c);});
